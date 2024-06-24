@@ -1,8 +1,14 @@
+# frozen_string_literal: true
+
+require_relative '../default/record'
+
 module CollectionSpace
   module Converter
     module Core
       class CorePerson < Person
         ::CorePerson = CollectionSpace::Converter::Core::CorePerson
+        include Contact
+        
         def convert
           run(wrapper: "document") do |xml|
             xml.send(
@@ -11,7 +17,7 @@ module CollectionSpace
                 "xmlns:xsi" => "http://www.w3.org/2001/XMLSchema-instance"
             ) do
               xml.parent.namespace = nil
-              CorePerson.map_common(xml, attributes, config)
+              map_common(xml, attributes, config)
             end
 
             xml.send(
@@ -20,12 +26,12 @@ module CollectionSpace
                 "xmlns:xsi" => "http://www.w3.org/2001/XMLSchema-instance"
             ) do
               xml.parent.namespace = nil
-              Contact.map_contact(xml, attributes)
+              map_contact(xml, attributes)
             end
           end
         end
 
-        def self.map_common(xml, attributes, config)
+        def map_common(xml, attributes, config)
           pairs = {
             'birthplace' => 'birthPlace',
             'deathplace' => 'deathPlace',
